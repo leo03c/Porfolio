@@ -1,28 +1,31 @@
+"use client"
+
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
-import { Code2, Database, Wrench, Users, Sparkles } from "lucide-react"
+import { Code2, Database, Wrench, Users } from "lucide-react"
+import { motion } from "framer-motion"
 
 export function Skills() {
   const skillCategories = [
     {
       icon: Code2,
       category: "Frontend",
-      skills: ["React", "Next.js", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"],
+      skills: ["HTML", "CSS", "JavaScript", "React", "Next.js", "React Native", "Tailwind", "Bootstrap"],
     },
     {
       icon: Database,
       category: "Backend", 
-      skills: ["Python", "Django", "Django REST", "PostgreSQL", "APIs REST","Spring Boot"],
+      skills: ["Python", "Django", "Django REST", "PostgreSQL", "Spring Boot", "APIs REST"],
     },
     {
       icon: Wrench,
       category: "Extras",
-      skills: ["Git", "C++", "Java", "Telegram Bots", "Odoo", "Arduino"],
+      skills: ["Git", "C++", "Java", "Telegram Bots", "Odoo", "Linux", "Despliegue"],
     },
     {
       icon: Users,
       category: "Profesional",
-      skills: ["Resolución de Problemas", "Trabajo en Equipo", "Gestión de Proyectos", "Relaciones con Clientes", "Aprendizaje Rápido"],
+      skills: ["Metodologías Ágiles", "Gestión de Proyectos", "Relaciones con Clientes", "Análisis de Datos", "Trabajo en Equipo", "Creatividad", "Aprendizaje Rápido"],
     },
   ]
 
@@ -40,10 +43,15 @@ export function Skills() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {skillCategories.map((category, index) => (
-              <Card 
-                key={index} 
-                className="border-border hover:shadow-lg transition-shadow duration-300 group"
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: index * 0.07 }}
+                whileHover={{ y: -5 }}
               >
+              <Card className="h-full border-border/80 bg-card/70 shadow-sm transition-shadow duration-300 group hover:shadow-xl hover:shadow-accent/5">
                 <CardContent className="pt-6">
                   <div className="space-y-4">
                     <div className="flex items-center gap-3">
@@ -67,6 +75,7 @@ export function Skills() {
                   </div>
                 </CardContent>
               </Card>
+              </motion.div>
             ))}
           </div>
 

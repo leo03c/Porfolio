@@ -2,6 +2,7 @@
 import { Button } from "@/components/ui/button"
 import { Github, Mail, FileText, Calendar, MapPin, QrCode } from "lucide-react"
 import { useState, useEffect } from "react"
+import { motion } from "framer-motion"
 
 export function Hero() {
   const [qrCode, setQrCode] = useState("")
@@ -47,7 +48,12 @@ export function Hero() {
       <div className="container mx-auto max-w-6xl">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Columna izquierda - Contenido principal */}
-          <div className="space-y-8">
+          <motion.div
+            className="space-y-8"
+            initial={{ opacity: 0, x: -24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+          >
             {/* Información de estado y ubicación */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
@@ -84,12 +90,12 @@ export function Hero() {
                 <div className="text-sm text-muted-foreground">Años experiencia</div>
               </div>
               <div className="space-y-1">
-                <div className="text-2xl font-bold text-accent">+15</div>
-                <div className="text-sm text-muted-foreground">Proyectos</div>
+                <div className="text-2xl font-bold text-accent">2</div>
+                <div className="text-sm text-muted-foreground">Experiencias profesionales</div>
               </div>
               <div className="space-y-1">
-                <div className="text-2xl font-bold text-accent">100%</div>
-                <div className="text-sm text-muted-foreground">Compromiso</div>
+                <div className="text-2xl font-bold text-accent">4.21</div>
+                <div className="text-sm text-muted-foreground">Promedio universitario</div>
               </div>
               <div className="space-y-1">
                 <div className="text-2xl font-bold text-accent">2</div>
@@ -147,11 +153,16 @@ export function Hero() {
                 </a>
               </Button>
             </div>
-          </div>
+          </motion.div>
 
           {/* Columna derecha - Código QR */}
-          <div className="flex flex-col items-center justify-center space-y-6">
-            <div className="bg-card p-6 rounded-2xl shadow-lg border border-border transition-all duration-300 hover:shadow-xl">
+          <motion.div
+            className="flex flex-col items-center justify-center space-y-6"
+            initial={{ opacity: 0, scale: 0.94, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
+          >
+            <div className="bg-card/80 backdrop-blur-sm p-6 rounded-3xl shadow-xl shadow-accent/5 border border-border/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-accent/10">
               <div className="text-center space-y-4">
                 <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground mb-2">
                   <QrCode className="h-4 w-4" />
@@ -203,7 +214,7 @@ export function Hero() {
                 </Button>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

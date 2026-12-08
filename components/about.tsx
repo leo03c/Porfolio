@@ -1,5 +1,8 @@
+"use client"
+
 import { GraduationCap, Code2, TrendingUp, Briefcase, Users, Target } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
+import { motion } from "framer-motion"
 
 export function About() {
   const highlights = [
@@ -11,7 +14,7 @@ export function About() {
     {
       icon: Briefcase,
       title: "Experiencia Profesional",
-      description: "2+ años desarrollando aplicaciones web modernas, colaborando en equipos multidisciplinarios y entregando soluciones de calidad.",
+      description: "Experiencia en desarrollo fullstack y administración de sistemas, colaborando con equipos técnicos para entregar soluciones de calidad.",
     },
     {
       icon: Code2,
@@ -42,15 +45,23 @@ export function About() {
           <div className="space-y-4 text-center">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Mi Trayectoria</h2>
             <p className="text-lg text-muted-foreground max-w-4xl mx-auto leading-relaxed">
-              Soy un profesional apasionado por la tecnología con una sólida formación en ingeniería informática. 
-              Mi enfoque combina creatividad técnica con soluciones prácticas, siempre buscando superar expectativas 
-              y contribuir al éxito de cada proyecto.
+              Soy un profesional apasionado por las tecnologías de la información, graduado de Ingeniería en Ciencias Informáticas
+              por la Universidad de las Ciencias Informáticas en junio de 2025. Mi enfoque combina capacidad analítica, creatividad
+              y soluciones prácticas para contribuir al éxito de cada proyecto.
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {highlights.map((item, index) => (
-              <Card key={index} className="border-border hover:shadow-lg transition-shadow duration-300 group">
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: index * 0.06 }}
+                whileHover={{ y: -5 }}
+              >
+              <Card className="h-full border-border/80 bg-card/70 shadow-sm transition-shadow duration-300 group hover:shadow-xl hover:shadow-accent/5">
                 <CardContent className="pt-6">
                   <div className="space-y-4">
                     <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
@@ -63,6 +74,7 @@ export function About() {
                   </div>
                 </CardContent>
               </Card>
+              </motion.div>
             ))}
           </div>
 

@@ -1,6 +1,9 @@
+"use client"
+
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Github, Mail, Phone, MapPin, Calendar, MessageCircle } from "lucide-react"
+import { motion } from "framer-motion"
 
 export function Contact() {
   return (
@@ -17,7 +20,8 @@ export function Contact() {
 
           <div className="grid md:grid-cols-2 gap-8">
             {/* Información de contacto */}
-            <Card className="border-border">
+            <motion.div whileHover={{ y: -5 }} transition={{ duration: 0.2 }}>
+            <Card className="h-full border-border/80 bg-card/70 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-accent/5">
               <CardContent className="pt-6">
                 <div className="space-y-6">
                   <h3 className="text-lg font-semibold text-center mb-4">Información de Contacto</h3>
@@ -58,9 +62,11 @@ export function Contact() {
                 </div>
               </CardContent>
             </Card>
+            </motion.div>
 
             {/* Botones de acción */}
-            <Card className="border-border">
+            <motion.div whileHover={{ y: -5 }} transition={{ duration: 0.2 }}>
+            <Card className="h-full border-border/80 bg-card/70 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-accent/5">
               <CardContent className="pt-6">
                 <div className="space-y-6">
                   <h3 className="text-lg font-semibold text-center mb-4">Conectemos</h3>
@@ -110,13 +116,14 @@ export function Contact() {
                 </div>
               </CardContent>
             </Card>
+            </motion.div>
           </div>
         </div>
       </div>
 
       <footer className="container mx-auto max-w-6xl pt-16 pb-8">
         <div className="border-t border-border pt-8 text-center text-sm text-muted-foreground">
-          <p>© 2025 Leonardo Castillo. Desarrollador Fullstack & Ingeniero en Ciencias Informáticas</p>
+          <p>© 2026 Leonardo Castillo. Desarrollador Fullstack & Ingeniero en Ciencias Informáticas</p>
           <p className="mt-1">Todos los derechos reservados</p>
         </div>
       </footer>

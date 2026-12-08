@@ -1,18 +1,30 @@
+"use client"
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { ExternalLink, Github, Building, Calendar, Star } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
-import { link } from "fs"
+import { motion } from "framer-motion"
 
 export function Projects() {
   const projects = [
     {
+      title: "Experiencia Profesional - Etecsa Centro de Datos",
+      company: "Etecsa Centro de Datos",
+      period: "Mayo 2026 - Presente",
+      description:
+        "Como Especialista en Administración de Sistemas, superviso la infraestructura tecnológica, implemento políticas de seguridad, realizo actualizaciones y mantenimiento de servidores, y colaboro con equipos técnicos para resolver incidencias y mejorar procesos.",
+      tags: ["Administración de Sistemas", "Linux", "Seguridad", "Servidores", "Documentación Técnica", "Trabajo en Equipo"],
+      featured: true,
+      type: "professional",
+    },
+    {
       title: "Experiencia Profesional - Cosmox",
       company: "Cosmox",
-      period: "Feb 2023 - May 2025",
+      period: "Febrero 2023 - Mayo 2025",
       description:
-        "Como Desarrollador Frontend, fui responsable del desarrollo y mantenimiento de aplicaciones web según requerimientos del cliente. Colaboré estrechamente con equipos de diseño para implementar interfaces de usuario efectivas y participé en la optimización de rendimiento y depuración de código.",
-      tags: ["React", "Next.js", "JavaScript", "TypeScript", "Tailwind CSS", "Git", "Trabajo en Equipo"],
+        "Como Desarrollador FullStack, desarrollé aplicaciones web con tecnologías frontend y backend, optimicé su rendimiento mediante la corrección de errores, diseñé y mantuve bases de datos, y participé en la planificación y evaluación de proyectos.",
+      tags: ["React", "Next.js", "JavaScript", "Python", "Django", "PostgreSQL", "Git", "Trabajo en Equipo"],
       featured: true,
       type: "professional",
     },
@@ -102,12 +114,17 @@ export function Projects() {
 
           <div className="space-y-8">
             {projects.map((project, index) => (
-              <Card
+              <motion.div
                 key={index}
-                className={`border-border hover:shadow-lg transition-all duration-300 ${
-                  project.featured ? "border-2 border-accent/20" : ""
-                }`}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.5, delay: Math.min(index * 0.04, 0.2) }}
+                whileHover={{ y: -4 }}
               >
+              <Card className={`border-border/80 bg-card/70 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-accent/5 ${
+                project.featured ? "border-2 border-accent/30" : ""
+              }`}>
                 <CardHeader>
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                     <div className="space-y-3">
@@ -192,6 +209,7 @@ export function Projects() {
                   </div>
                 </CardContent>
               </Card>
+              </motion.div>
             ))}
           </div>
 

@@ -121,5 +121,15 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image: radial-gradient(circle at 15% 10%, color-mix(in oklch, var(--accent) 7%, transparent), transparent 28rem), radial-gradient(circle at 85% 35%, color-mix(in oklch, var(--accent) 5%, transparent), transparent 30rem);
+    background-attachment: fixed;
   }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: color-mix(in oklch, var(--accent) 28%, transparent);
 }
