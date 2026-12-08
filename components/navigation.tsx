@@ -48,10 +48,10 @@ export function Navigation() {
 
   return (
     <>
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-[backdrop-filter,background-color,box-shadow] duration-600 ease-in-out ${
         isScrolled 
-          ? "bg-background/90 backdrop-blur-md shadow-lg shadow-black/10"
-          : "bg-background/75 backdrop-blur-sm"
+          ? "nav-scroll-surface backdrop-blur-md shadow-md shadow-black/8"
+          : "bg-transparent backdrop-blur-0"
       }`}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
