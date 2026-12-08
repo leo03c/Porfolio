@@ -10,7 +10,10 @@ export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false)
 
   useEffect(() => {
-    const isDarkMode = document.documentElement.classList.contains("dark")
+    const savedTheme = window.localStorage.getItem("portfolio-theme")
+    const isDarkMode = savedTheme === "dark"
+
+    document.documentElement.classList.toggle("dark", isDarkMode)
     setIsDark(isDarkMode)
 
     const handleScroll = () => {
@@ -22,8 +25,10 @@ export function Navigation() {
   }, [])
 
   const toggleTheme = () => {
-    document.documentElement.classList.toggle("dark")
-    setIsDark(!isDark)
+    const nextIsDark = !isDark
+    document.documentElement.classList.toggle("dark", nextIsDark)
+    window.localStorage.setItem("portfolio-theme", nextIsDark ? "dark" : "light")
+    setIsDark(nextIsDark)
   }
 
   const toggleMenu = () => {

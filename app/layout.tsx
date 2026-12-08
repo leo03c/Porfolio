@@ -13,7 +13,20 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="es" className={GeistSans.className}>
+    <html lang="es" className={GeistSans.className} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                if (localStorage.getItem('portfolio-theme') === 'dark') {
+                  document.documentElement.classList.add('dark');
+                }
+              } catch (error) {}
+            `,
+          }}
+        />
+      </head>
       <body>
         {children}
       </body>
