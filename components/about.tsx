@@ -39,7 +39,7 @@ export function About() {
   ]
 
   return (
-    <section id="about" className="py-24 px-4 sm:px-6 lg:px-8 bg-muted/20">
+    <section id="about" className="section-fade px-4 py-16 sm:px-6 lg:px-8">
       <div className="container mx-auto max-w-6xl">
         <div className="space-y-12">
           <div className="space-y-4 text-center">
@@ -51,7 +51,7 @@ export function About() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {highlights.map((item, index) => (
               <motion.div
                 key={index}
@@ -61,7 +61,7 @@ export function About() {
                 transition={{ duration: 0.45, delay: index * 0.06 }}
                 whileHover={{ y: -5 }}
               >
-              <Card className="h-full border-border/80 bg-card/70 shadow-sm transition-shadow duration-300 group hover:shadow-xl hover:shadow-accent/5">
+              <Card className="portfolio-card h-full border-0 bg-card/70 shadow-sm transition-shadow duration-300 group hover:shadow-xl hover:shadow-accent/5">
                 <CardContent className="pt-6">
                   <div className="space-y-4">
                     <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">

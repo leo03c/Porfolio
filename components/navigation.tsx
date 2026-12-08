@@ -45,8 +45,8 @@ export function Navigation() {
     <>
       <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled 
-          ? "bg-background/90 backdrop-blur-md border-b border-border shadow-sm" 
-          : "bg-background/80 backdrop-blur-sm border-b border-border/50"
+          ? "bg-background/90 backdrop-blur-md shadow-lg shadow-black/10"
+          : "bg-background/75 backdrop-blur-sm"
       }`}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
@@ -111,7 +111,7 @@ export function Navigation() {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden bg-background/95 backdrop-blur-md border-b border-border">
+          <div className="md:hidden bg-background/95 backdrop-blur-md shadow-lg shadow-black/10">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
               <div className="flex flex-col space-y-4">
                 {navItems.map((item) => (

@@ -44,9 +44,11 @@ export function Hero() {
   }, [])
 
   return (
-    <section className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-16">
+    <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center overflow-hidden px-4 py-20 sm:px-6 lg:px-8">
+      <div className="pointer-events-none absolute -right-32 top-20 h-80 w-80 rounded-full bg-[#167D8D]/15 blur-3xl" />
+      <div className="pointer-events-none absolute -left-40 bottom-0 h-72 w-72 rounded-full bg-[#B9E4E8]/5 blur-3xl" />
       <div className="container mx-auto max-w-6xl">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="relative grid items-center gap-16 lg:grid-cols-[1.25fr_0.75fr]">
           {/* Columna izquierda - Contenido principal */}
           <motion.div
             className="space-y-8"
@@ -68,10 +70,10 @@ export function Hero() {
             
             {/* Título principal */}
             <div className="space-y-4">
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-balance">
+              <h1 className="text-5xl font-bold tracking-tight text-balance sm:text-6xl lg:text-8xl">
                 Leonardo Castillo
               </h1>
-              <p className="text-xl sm:text-2xl text-muted-foreground text-balance">
+              <p className="text-xl font-medium text-accent sm:text-2xl text-balance">
                 Ingeniero en Ciencias Informáticas
               </p>
             </div>
@@ -84,9 +86,9 @@ export function Hero() {
             </p>
 
             {/* Estadísticas de impacto */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-md">
+            <div className="grid max-w-xl grid-cols-2 gap-x-8 gap-y-5 py-2 sm:grid-cols-4">
               <div className="space-y-1">
-                <div className="text-2xl font-bold text-accent">+2</div>
+                <div className="text-2xl font-bold text-accent">4</div>
                 <div className="text-sm text-muted-foreground">Años experiencia</div>
               </div>
               <div className="space-y-1">
@@ -116,7 +118,7 @@ export function Hero() {
                 onClick={() => smoothScroll('contact')}
                 variant="outline" 
                 size="lg"
-                className="transition-all duration-300 transform hover:scale-105 border-2"
+                className="border-0 bg-secondary/70 transition-all duration-300 transform hover:scale-105"
               >
                 Contáctame
               </Button>
@@ -162,7 +164,7 @@ export function Hero() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
           >
-            <div className="bg-card/80 backdrop-blur-sm p-6 rounded-3xl shadow-xl shadow-accent/5 border border-border/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-accent/10">
+            <div className="rounded-3xl bg-card/80 p-6 shadow-xl shadow-accent/5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-accent/10">
               <div className="text-center space-y-4">
                 <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground mb-2">
                   <QrCode className="h-4 w-4" />
@@ -173,7 +175,7 @@ export function Hero() {
                   <img 
                     src={qrCode} 
                     alt="Código QR para descargar CV" 
-                    className="w-48 h-48 mx-auto rounded-lg border transition-all duration-300 hover:scale-105"
+                    className="w-48 h-48 mx-auto rounded-2xl transition-all duration-300 hover:scale-105"
                     onError={(e) => {
                       // Fallback si la generación del QR falla
                       const fileName = 'CV-Leonardo-Castillo-Diaz.pdf'

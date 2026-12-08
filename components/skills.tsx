@@ -30,7 +30,7 @@ export function Skills() {
   ]
 
   return (
-    <section id="skills" className="py-24 px-4 sm:px-6 lg:px-8 bg-muted/20">
+    <section id="skills" className="section-fade px-4 py-16 sm:px-6 lg:px-8">
       <div className="container mx-auto max-w-6xl">
         <div className="space-y-12">
           <div className="space-y-4 text-center">
@@ -41,7 +41,7 @@ export function Skills() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {skillCategories.map((category, index) => (
               <motion.div
                 key={index}
@@ -51,7 +51,7 @@ export function Skills() {
                 transition={{ duration: 0.45, delay: index * 0.07 }}
                 whileHover={{ y: -5 }}
               >
-              <Card className="h-full border-border/80 bg-card/70 shadow-sm transition-shadow duration-300 group hover:shadow-xl hover:shadow-accent/5">
+              <Card className="portfolio-card h-full border-0 bg-card/70 shadow-sm transition-shadow duration-300 group hover:shadow-xl hover:shadow-accent/5">
                 <CardContent className="pt-6">
                   <div className="space-y-4">
                     <div className="flex items-center gap-3">

@@ -98,11 +98,11 @@ export function Projects() {
   }
 
   const getProjectColor = (type: string) => {
-    return type === "professional" ? "bg-blue-50 text-blue-700 border-blue-200" : "bg-green-50 text-green-700 border-green-200"
+    return type === "professional" ? "bg-accent/15 text-accent" : "bg-secondary text-secondary-foreground"
   }
 
   return (
-    <section id="projects" className="py-24 px-4 sm:px-6 lg:px-8 bg-muted/20">
+    <section id="projects" className="section-fade px-4 py-16 sm:px-6 lg:px-8">
       <div className="container mx-auto max-w-6xl">
         <div className="space-y-12">
           <div className="space-y-4 text-center">
@@ -112,7 +112,7 @@ export function Projects() {
             </p>
           </div>
 
-          <div className="space-y-8">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, index) => (
               <motion.div
                 key={index}
@@ -122,22 +122,20 @@ export function Projects() {
                 transition={{ duration: 0.5, delay: Math.min(index * 0.04, 0.2) }}
                 whileHover={{ y: -4 }}
               >
-              <Card className={`border-border/80 bg-card/70 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-accent/5 ${
-                project.featured ? "border-2 border-accent/30" : ""
-              }`}>
-                <CardHeader>
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-                    <div className="space-y-3">
-                      <div className="flex items-center gap-3">
-                        <div className={`w-10 h-10 rounded-lg ${getProjectColor(project.type)} flex items-center justify-center`}>
+              <Card className="portfolio-card h-full border-0 bg-card shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-accent/10">
+                <CardHeader className="p-5 pb-3">
+                  <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+                    <div className="min-w-0 space-y-3">
+                      <div className="flex items-start gap-3">
+                        <div className={`mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${getProjectColor(project.type)}`}>
                           {project.type === "professional" ? (
                             <Building className="h-5 w-5" />
                           ) : (
                             <Github className="h-5 w-5" />
                           )}
                         </div>
-                        <div>
-                          <CardTitle className="text-xl flex items-center gap-2">
+                        <div className="min-w-0">
+                          <CardTitle className="flex min-w-0 flex-wrap items-start gap-2 break-words text-xl leading-tight">
                             {project.title}
                             {project.featured && (
                               <Star className="h-4 w-4 text-yellow-500 fill-yellow-500" />
@@ -161,18 +159,18 @@ export function Projects() {
                     </div>
                     
                     {project.featured && (
-                      <Badge variant="default" className="w-fit bg-accent hover:bg-accent/90">
+                      <Badge variant="default" className="max-w-full w-fit whitespace-normal text-center leading-tight bg-accent hover:bg-accent/90">
                         {project.type === "professional" ? "Experiencia Profesional" : "Proyecto Destacado"}
                       </Badge>
                     )}
                   </div>
                   
-                  <CardDescription className="leading-relaxed text-base">
+                  <CardDescription className="text-sm leading-relaxed text-muted-foreground">
                     {project.description}
                   </CardDescription>
                 </CardHeader>
                 
-                <CardContent>
+                <CardContent className="px-5 pb-5 pt-0">
                   <div className="space-y-4">
                     <div className="flex flex-wrap gap-2">
                       {project.tags.map((tag, tagIndex) => (

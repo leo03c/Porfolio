@@ -7,7 +7,7 @@ import { motion } from "framer-motion"
 
 export function Contact() {
   return (
-    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 bg-muted/30">
+    <section id="contact" className="section-fade px-4 py-16 sm:px-6 lg:px-8">
       <div className="container mx-auto max-w-4xl">
         <div className="space-y-12">
           <div className="text-center space-y-4">
@@ -21,7 +21,7 @@ export function Contact() {
           <div className="grid md:grid-cols-2 gap-8">
             {/* Información de contacto */}
             <motion.div whileHover={{ y: -5 }} transition={{ duration: 0.2 }}>
-            <Card className="h-full border-border/80 bg-card/70 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-accent/5">
+            <Card className="portfolio-card h-full border-0 bg-card/70 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-accent/5">
               <CardContent className="pt-6">
                 <div className="space-y-6">
                   <h3 className="text-lg font-semibold text-center mb-4">Información de Contacto</h3>
@@ -66,7 +66,7 @@ export function Contact() {
 
             {/* Botones de acción */}
             <motion.div whileHover={{ y: -5 }} transition={{ duration: 0.2 }}>
-            <Card className="h-full border-border/80 bg-card/70 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-accent/5">
+            <Card className="portfolio-card h-full border-0 bg-card/70 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-accent/5">
               <CardContent className="pt-6">
                 <div className="space-y-6">
                   <h3 className="text-lg font-semibold text-center mb-4">Conectemos</h3>
@@ -122,7 +122,7 @@ export function Contact() {
       </div>
 
       <footer className="container mx-auto max-w-6xl pt-16 pb-8">
-        <div className="border-t border-border pt-8 text-center text-sm text-muted-foreground">
+        <div className="pt-8 text-center text-sm text-muted-foreground">
           <p>© 2026 Leonardo Castillo. Desarrollador Fullstack & Ingeniero en Ciencias Informáticas</p>
           <p className="mt-1">Todos los derechos reservados</p>
         </div>
